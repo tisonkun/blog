@@ -25,7 +25,7 @@
     "@fontsource/noto-sans-sc": "^5.3.1",
     "@fontsource/noto-serif-sc": "^5.3.1",
     "@microflash/remark-callout-directives": "^5.0.1",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "astro-expressive-code": "^0.44.4",
     "katex": "^0.19.1",
     "rehype-autolink-headings": "^7.1.0",
