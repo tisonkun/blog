@@ -206,8 +206,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/noto-serif-sc':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^5.3.2
+        version: 5.3.2
       '@microflash/remark-callout-directives':
         specifier: ^5.0.1
         version: 5.0.1(supports-color@10.2.2)
@@ -824,8 +824,8 @@ packages:
   '@fontsource/noto-sans-sc@5.3.1':
     resolution: {integrity: sha512-YxZ/VWAWo9FWzH08Q6fGTzIW6vYNP2TMhUFCnfhlimbhdXnWrxJLrzX3KWt2FKnV0s8XiM5vjpGHQiyFRlTj0w==}
 
-  '@fontsource/noto-serif-sc@5.3.1':
-    resolution: {integrity: sha512-nIK2HyNGcUi2TGwIfrk2MItkh0O3Y5+TI8iPfPSzoNY6uyXYfQ9qqch8czk3aa1VhV4EU52uwCYCe1UDKJELpg==}
+  '@fontsource/noto-serif-sc@5.3.2':
+    resolution: {integrity: sha512-GuZLZldJB/EcFzseWfESEhXlEFzYAArysSylwrrzYSQHnNLSsiSrydyoLRo2FrBJq8VI/BaGZa8TyQzrxVkDwA==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -3847,7 +3847,7 @@ snapshots:
 
   '@fontsource/noto-sans-sc@5.3.1': {}
 
-  '@fontsource/noto-serif-sc@5.3.1': {}
+  '@fontsource/noto-serif-sc@5.3.2': {}
 
   '@img/colour@1.1.0': {}
 

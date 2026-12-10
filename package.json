@@ -23,7 +23,7 @@
     "@fontsource-variable/open-sans": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@fontsource/noto-sans-sc": "^5.3.1",
-    "@fontsource/noto-serif-sc": "^5.3.1",
+    "@fontsource/noto-serif-sc": "^5.3.2",
     "@microflash/remark-callout-directives": "^5.0.1",
     "astro": "^7.4.13",
     "astro-expressive-code": "^0.44.4",
