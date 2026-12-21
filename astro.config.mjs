@@ -14,6 +14,7 @@ import tailwindcss from "@tailwindcss/vite";
 import cloudflare from "@astrojs/cloudflare";
 import { rehypeFigure } from "./src/plugins/rehype-figure.mjs";
 import { remarkQuote } from "./src/plugins/remark-quote.mjs";
+import { remarkPreserveTextDirectives } from "./src/plugins/remark-preserve-text-directives.mjs";
 import { ogImagesIntegration } from "./src/plugins/og-images.mjs";
 
 const port = 4000;
@@ -81,6 +82,7 @@ export default defineConfig({
                         },
                     },
                 }],
+                remarkPreserveTextDirectives,
                 remarkMath,
             ],
             rehypePlugins: [
