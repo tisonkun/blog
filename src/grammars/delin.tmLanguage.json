@@ -1,0 +1,89 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "delin",
+  "displayName": "Delin",
+  "aliases": ["dln"],
+  "scopeName": "source.delin",
+  "fileTypes": ["dln"],
+  "patterns": [
+    {
+      "match": "(#)[^\\r\\n]*",
+      "name": "comment.line.number-sign.delin",
+      "captures": {
+        "1": { "name": "punctuation.definition.comment.delin" }
+      }
+    },
+    {
+      "match": "^[ \\t\\r]*(\\\\\\\\)([^\\r\\n]*)$",
+      "captures": {
+        "1": { "name": "punctuation.definition.string.block.delin" },
+        "2": { "name": "string.unquoted.block.delin" }
+      }
+    },
+    {
+      "match": "\\\\\\\\[^\\r\\n]*",
+      "name": "invalid.illegal.block-string.delin"
+    },
+    { "include": "#key-path" },
+    { "match": "\\{", "name": "punctuation.definition.dictionary.begin.delin" },
+    { "match": "\\}", "name": "punctuation.definition.dictionary.end.delin" },
+    { "match": "\\[", "name": "punctuation.definition.array.begin.delin" },
+    { "match": "\\]", "name": "punctuation.definition.array.end.delin" },
+    { "match": ":", "name": "punctuation.separator.dictionary.key-value.delin" },
+    { "match": ",", "name": "punctuation.separator.delimiter.delin" },
+    { "include": "#value" }
+  ],
+  "repository": {
+    "key-path": {
+      "begin": "(?<![A-Za-z0-9_$.-])(?=(?:[A-Za-z_$][A-Za-z0-9_$-]*|\"(?:[^\"\\\\\\r\\n]|\\\\[^\\r\\n])*\")(?:\\.(?:[A-Za-z_$][A-Za-z0-9_$-]*|\"(?:[^\"\\\\\\r\\n]|\\\\[^\\r\\n])*\"))*[ \\t\\r]*:)",
+      "end": "(?=[ \\t\\r]*:)",
+      "patterns": [
+        { "match": "\\$[A-Za-z0-9_$-]*", "name": "support.type.property-name.meta.delin" },
+        { "match": "[A-Za-z_][A-Za-z0-9_$-]*", "name": "support.type.property-name.delin" },
+        {
+          "name": "support.type.property-name.quoted.delin",
+          "begin": "\"",
+          "end": "\"",
+          "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.delin" } },
+          "endCaptures": { "0": { "name": "punctuation.definition.string.end.delin" } },
+          "patterns": [{ "include": "#string-escapes" }]
+        },
+        { "match": "\\.", "name": "punctuation.accessor.dot.delin" }
+      ]
+    },
+    "value": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.delin",
+          "begin": "\"",
+          "end": "\"|$",
+          "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.delin" } },
+          "endCaptures": { "0": { "name": "punctuation.definition.string.end.delin" } },
+          "patterns": [{ "include": "#string-escapes" }]
+        },
+        {
+          "match": "(?<![A-Za-z0-9_$-])(?:true|false)(?![A-Za-z0-9_$-])",
+          "name": "constant.language.boolean.delin"
+        },
+        {
+          "match": "(?<![A-Za-z0-9_$-])null(?![A-Za-z0-9_$-])",
+          "name": "constant.language.null.delin"
+        },
+        {
+          "match": "(?<![A-Za-z0-9_$.+-])-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+(?:[eE][+-]?[0-9]+)?|[eE][+-]?[0-9]+)(?![A-Za-z0-9_$.+-])",
+          "name": "constant.numeric.float.delin"
+        },
+        {
+          "match": "(?<![A-Za-z0-9_$.+-])-?(?:0|[1-9][0-9]*)(?![A-Za-z0-9_$.+-])",
+          "name": "constant.numeric.integer.delin"
+        }
+      ]
+    },
+    "string-escapes": {
+      "patterns": [
+        { "match": "\\\\(?:[\"\\\\/bfnrt]|u[0-9A-Fa-f]{4})", "name": "constant.character.escape.delin" },
+        { "match": "\\\\.", "name": "invalid.illegal.unknown-escape.delin" }
+      ]
+    }
+  }
+}
