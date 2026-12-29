@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
@@ -17,6 +18,7 @@ import { remarkQuote } from "./src/plugins/remark-quote.mjs";
 import { remarkPreserveTextDirectives } from "./src/plugins/remark-preserve-text-directives.mjs";
 import { ogImagesIntegration } from "./src/plugins/og-images.mjs";
 
+const delinGrammar = JSON.parse(readFileSync(new URL('./src/grammars/delin.tmLanguage.json', import.meta.url), 'utf8'));
 const port = 4000;
 const isBuild = process.env.npm_lifecycle_script?.includes("astro build");
 const baseUrl = isBuild ? 'https://www.tisonkun.org' : `http://localhost:${port}`;
@@ -109,6 +111,7 @@ export default defineConfig({
         sitemap(),
         expressiveCode({
             themes: ['github-light'],
+            shiki: { langs: [delinGrammar] },
             plugins: [pluginLineNumbers()],
             frames: {
                 extractFileNameFromCode: false,
